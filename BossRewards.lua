@@ -1592,6 +1592,10 @@ local function open_booster(center_key, size)
     card:start_materialize()
 end
 
+local function pack_open()
+    return G.booster_pack or (G.pack_cards and not G.pack_cards.REMOVED)
+end
+
 --- The shop is idle: built and filled, in place, no pack open, nothing locked,
 --- not paused, and the game has saved since the queue last changed.
 ---
@@ -1604,7 +1608,7 @@ end
 local function shop_is_idle()
     return G.STATE == G.STATES.SHOP and G.STATE_COMPLETE
         and G.shop and not G.shop.alignment.offset.py
-        and not G.booster_pack and not G.pack_cards
+        and not pack_open()
         and BR.shop_ready and BR.saved
         and not G.SETTINGS.paused
         and not G.CONTROLLER.locked
@@ -1631,7 +1635,7 @@ local function ready_before_shop()
     --- so a stale reference from an earlier session could block this forever.
     return G.STATE == G.STATES.SHOP and not G.STATE_COMPLETE
         and not G.shop
-        and not G.booster_pack and not G.pack_cards
+        and not pack_open()
         and not G.SETTINGS.paused
         and not G.CONTROLLER.locked
         and not G.CONTROLLER.is_cursor_down
@@ -1837,7 +1841,7 @@ function Game:update_shop(dt)
     --- that save holds SHOP with no shop in it, which rebuilds cleanly on Continue.
     --- Building first would let that save capture the shop's empty card areas
     --- before they are filled, and Continue would restore an empty shop.
-    if BR.deferred_shop and BR.saved and not BR.open and not G.booster_pack and not G.pack_cards then
+    if BR.deferred_shop and BR.saved and not BR.open and not pack_open() then
         BR.deferred_shop = false
         G.STATE_COMPLETE = false
     end
@@ -1930,7 +1934,7 @@ SMODS.Keybind {
         if G.STAGE ~= G.STAGES.RUN or G.STATE ~= G.STATES.SHOP or G.SETTINGS.paused then return end
         --- Only in a filled shop with no pack open: the save below must never capture
         --- a shop that is still being restored (dump/game.lua:3279-3325).
-        if BR.open or not BR.shop_ready or not G.shop or G.booster_pack or G.pack_cards then return end
+        if BR.open or not BR.shop_ready or not G.shop or pack_open() then return end
         local offers = {}
         for i = 1, 3 do
             local k = cfg.test_offers[i]
