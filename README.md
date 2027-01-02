@@ -58,15 +58,8 @@ Under Mods, Boss Rewards, Config.
 | Setting | Default | What it does |
 |---|---|---|
 | Enable Boss Rewards | On | The whole mod |
-| Test mode | Off | Press Ctrl+B in any shop to open a reward pack holding the three rewards picked below it. For trying out a specific reward |
-
-## Compatibility
-
-BossRewards adds a step between Cash Out and the shop after each Boss Blind. Mods that also change what happens at Cash Out or when the shop opens may conflict. Mods that only add Jokers, consumables, vouchers or decks should be fine.
 
 ## Credits
-
-Built by NickTG for the channel.
 
 Card faces use the m6x11 font by Daniel Linssen.
 

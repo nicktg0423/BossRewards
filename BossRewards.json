@@ -1,13 +1,16 @@
 {
-    "id": "BossRewards",
-    "name": "Boss Rewards",
-    "author": [
-        "NickTG"
-    ],
-    "description": "After every Boss Blind, Cash Out opens a pack of three rewards: choose one.",
-    "prefix": "ntgbr",
-    "main_file": "BossRewards.lua",
-    "priority": 0,
-    "badge_colour": "0047AB",
-    "version": "1.0.2"
+  "id": "BossRewards",
+  "name": "Boss Rewards",
+  "author": [
+    "NickTG"
+  ],
+  "description": "After every Boss Blind, Cash Out opens a pack of three rewards: choose one.",
+  "prefix": "ntgbr",
+  "main_file": "BossRewards.lua",
+  "priority": 0,
+  "badge_colour": "0047AB",
+  "version": "1.0.3",
+  "dependencies": [
+    "Steamodded (>=1.0.0~BETA-1620a)"
+  ]
 }
